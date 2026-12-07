@@ -13,7 +13,7 @@
 
     - name: Get EC2 facts using host IP address
       become: false
-      ec2_instance_facts:
+      amazon.aws.ec2_instance_info:
         filters:
           ip-address: "{{ _filter_ip_address }}"
       delegate_to: localhost
