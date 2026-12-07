@@ -1,0 +1,29 @@
+---
+dependency:
+  name: galaxy
+  enabled: false
+driver:
+  name: docker
+platforms:
+  - name: instance
+    image: geerlingguy/docker-${MOLECULE_DISTRO:-ubuntu2204}-ansible:latest
+    privileged: true
+    command: /sbin/init
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    cgroupns_mode: host
+    env:
+      LC_ALL: "C.UTF-8"
+      LANG: "C.UTF-8"
+provisioner:
+  name: ansible
+  env:
+    # Points the AWS modules at a local moto server, so no real AWS calls are made
+    AWS_ENDPOINT_URL: http://127.0.0.1:5000
+    AWS_ACCESS_KEY_ID: testing
+    AWS_SECRET_ACCESS_KEY: testing
+    AWS_DEFAULT_REGION: us-east-1
+scenario:
+  name: ec2
+verifier:
+  name: ansible

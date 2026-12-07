@@ -49,11 +49,16 @@ jobs:
           python-version: '3.13'
 
       - name: Install test dependencies
-        run: pip3 install "ansible==14.*" "molecule==26.*" "molecule-plugins[docker]==26.*" docker
+        run: pip3 install "ansible==14.*" "molecule==26.*" "molecule-plugins[docker]==26.*" docker boto3 "moto[server]==5.*"
+
+      - name: Start a mock AWS server
+        run: |
+          moto_server -p 5000 > /dev/null 2>&1 &
+          timeout 30 bash -c 'until curl -s http://127.0.0.1:5000 > /dev/null; do sleep 1; done'
 
       - name: Run Molecule tests
         working-directory: "${{ github.repository }}"
-        run: molecule test
+        run: molecule test --all
         env:
           PY_COLORS: '1'
           ANSIBLE_FORCE_COLOR: '1'

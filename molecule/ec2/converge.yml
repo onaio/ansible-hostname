@@ -1,0 +1,33 @@
+---
+- name: Create a mock EC2 instance with a Name tag
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Find a mock AMI
+      amazon.aws.ec2_ami_info:
+        owners:
+          - amazon
+      register: mock_amis
+
+    - name: Create the mock instance
+      amazon.aws.ec2_instance:
+        name: molecule.ec2-host
+        image_id: "{{ mock_amis.images[0].image_id }}"
+        instance_type: t3.micro
+        wait: false
+      register: mock_instance
+
+    - name: Record the mock instance's public IP address
+      ansible.builtin.set_fact:
+        mock_instance_ip: "{{ mock_instance.instances[0].public_ip_address }}"
+
+- name: Converge
+  hosts: all
+  tasks:
+    - name: Set the hostname from the EC2 Name tag
+      ansible.builtin.include_role:
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+      vars:
+        hostname_from_ec2_Name_tag: true  # noqa: var-naming[pattern]
+        ansible_ssh_host: "{{ hostvars['localhost'].mock_instance_ip }}"
