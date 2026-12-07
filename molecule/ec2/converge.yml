@@ -16,6 +16,11 @@
         image_id: "{{ mock_amis.images[0].image_id }}"
         instance_type: t3.micro
         wait: false
+
+    - name: Read the mock instance
+      amazon.aws.ec2_instance_info:
+        filters:
+          "tag:Name": molecule.ec2-host
       register: mock_instance
 
     - name: Record the mock instance's public IP address
