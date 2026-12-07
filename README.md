@@ -25,7 +25,7 @@ None currently.
 Requirements
 ------------
 
- - boto
+ - On the Ansible controller, when `hostname_from_ec2_Name_tag` is `true`: the `amazon.aws` collection, `boto3`, and AWS credentials and a region (for example `AWS_DEFAULT_REGION`). The role finds the instance by matching `ansible_ssh_host` to its public IP address.
 
 License
 -------
