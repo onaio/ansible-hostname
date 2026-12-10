@@ -1,6 +1,8 @@
 ---
 server_hostname: "{{ ansible_hostname }}"
 hostname_from_ec2_Name_tag: false  # noqa: var-naming[pattern]
+# AWS region to search for the instance. If empty, the AWS SDK picks the region, for example from AWS_REGION.
+hostname_ec2_region: ""
 hostname_cloud_init_preserve_hostname: true
 # Command to run when checking if cloud-init is installed
 # A return code of 0 assumes cloud-init is installed

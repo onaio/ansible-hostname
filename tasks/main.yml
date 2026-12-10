@@ -27,6 +27,7 @@
   ansible.builtin.command: "{{ hostname_cloud_init_check_command }}"
   ignore_errors: true
   changed_when: false
+  check_mode: false
   register: hostname_cloud_init_install_status
 
 - name: Check if cloud-init config dir exists
